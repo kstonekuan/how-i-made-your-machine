@@ -25,6 +25,14 @@ Using a type-safe language is not enough on its own.
 We have to be intentional about how we model data and behavior so the compiler and static analysis can do real work for us.
 It is easy to write code that technically type-checks while still side-stepping most of those guarantees.
 
+Rúnar Bjarnason puts it well in [Constraints Liberate, Liberties Constrain](https://www.youtube.com/watch?v=GqmsQeSzMdw).
+
+Every freedom we give one part of a system is something another part may have to account for.
+If a function can return any string, every caller has to consider what that string might be.
+If it can only return three variants, every caller knows exactly what to expect.
+
+By constraining what we can express, we gain freedom in how we reason about, compose, and change our code.
+
 Here are some patterns that are useful to follow:
 
 - Prefer domain types over raw strings and loosely typed containers.

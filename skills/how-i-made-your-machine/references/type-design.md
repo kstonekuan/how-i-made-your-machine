@@ -6,6 +6,8 @@ Use these rules when designing or reviewing domain models and function signature
 
 A type-safe language only helps when the model gives the compiler useful facts. Prefer types that describe the valid state space directly instead of types that require callers to remember informal rules.
 
+When a function can return only three variants, every caller knows exactly which cases to handle. Rúnar Bjarnason explains this tradeoff in [Constraints Liberate, Liberties Constrain](https://www.youtube.com/watch?v=GqmsQeSzMdw).
+
 - Use a union, enum, or variant when a value set is finite.
 - Use one state type when states are mutually exclusive; avoid combinations of booleans that can contradict each other.
 - Give identifiers and other domain values distinct types when mixing them would be meaningful and dangerous.
